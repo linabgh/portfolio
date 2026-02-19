@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Étudiant BUT Data Science</title>
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0a0a12;
+            --card-bg: #161625;
+            --primary-color: #00f2ff; /* Cyan Néon */
+            --secondary-color: #7000ff; /* Violet Néon */
+            --text-color: #e0e0e0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-code: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: var(--primary-color); transition: 0.3s; }
+        a:hover { color: var(--secondary-color); }
+
+        /* --- HEADER / HERO --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Effet de grille en fond (Matrix/Tech) */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .typing-effect {
+            font-family: var(--font-code);
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            border-right: 2px solid var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        /* --- SECTIONS GENERIC --- */
+        section {
+            padding: 80px 10%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            color: #fff;
+        }
+
+        /* --- FORMATION --- */
+        .timeline {
+            border-left: 2px solid var(--primary-color);
+            padding-left: 20px;
+        }
+        .formation-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .formation-item::before {
+            content: "•";
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: absolute;
+            left: -27px;
+            top: -5px;
+        }
+
+        /* --- COMPETENCES --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .skill-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* --- PROJETS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+        .project-card:hover {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #222; /* Placeholder color */
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .tag {
+            font-size: 0.8rem;
+            background: #333;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #aaa;
+        }
+
+        /* --- LANGUES & INTERETS --- */
+        .split-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .split-section > div {
+            flex: 1;
+            min-width: 300px;
+        }
+        .list-item {
+            background: var(--card-bg);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #05050a;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="hero-content">
+            <h1>[ Ton Prénom Nom ]</h1>
+            <div class="typing-effect" id="typewriter"></div>
+            <br>
+            <p>Étudiant en 3ème année BUT Science des Données</p>
+            
+            <a href="#projets" class="btn">Voir mes projets</a>
+        </div>
+    </header>
+
+    <!-- FORMATION -->
+    <section id="formation">
+        <h2>Parcours Scolaire</h2>
+        <div class="timeline">
+            <div class="formation-item">
+                <h3>BUT Science des Données (3ème année)</h3>
+                <p class="font-code">IUT de [Nom de la ville]</p>
+                <p>Spécialisation : [Option : Big Data ou IA & Science des données]</p>
+                <p><i>2022 - Présent</i></p>
+            </div>
+            <div class="formation-item">
+                <h3>BUT Science des Données (1ère et 2ème année)</h3>
+                <p class="font-code">IUT de [Nom de la ville]</p>
+                <p><i>2020 - 2022</i></p>
+            </div>
+            <div class="formation-item">
+                <h3>Baccalauréat Général</h3>
+                <p>Spécialités : Mathématiques, NSI (Numérique et Sciences Informatiques)</p>
+                <p><i>2020</i></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section id="competences">
+        <h2>Compétences Techniques</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Programmation</h3>
+                <p>Python (Pandas, Scikit-learn)</p>
+                <p>R (Tidyverse)</p>
+                <p>SQL / NoSQL</p>
+            </div>
+            <div class="skill-card">
+                <h3>Data Viz & BI</h3>
+                <p>Tableau Software</p>
+                <p>Power BI</p>
+                <p>Matplotlib / Seaborn</p>
+            </div>
+            <div class="skill-card">
+                <h3>Machine Learning</h3>
+                <p>Régression / Classification</p>
+                <p>Deep Learning (bases)</p>
+                <p>NLP (Traitement de texte)</p>
+            </div>
+            <div class="skill-card">
+                <h3>Outils</h3>
+                <p>Git / GitHub</p>
+                <p>Docker (Notions)</p>
+                <p>Linux / Bash</p>
+                <p>Excel (Avancé)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETS (LA PARTIE IMPORTANTE) -->
+    <section id="projets">
+        <h2>Projets Réalisés</h2>
+        <div class="projects-grid">
+            
+            <!-- Projet 1 -->
+            <div class="project-card">
+                <!-- Remplace 'projet1.jpg' par le nom de ton fichier image -->
+                <img src="images/projet1.jpg" alt="Image Projet 1" class="project-img">
+                <div class="project-info">
+                    <div class="project-title">Analyse des ventes d'une librairie</div>
+                    <p>Projet BUT 2. Nettoyage de données et analyse exploratoire (EDA) sur un dataset de 50 000 lignes. Création d'un tableau de bord interactif.</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Tableau</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="project-card">
+                <img src="images/projet2.jpg" alt="Image Projet 2" class="project-img">
+                <div class="project-info">
+                    <div class="project-title">Prédiction de prix immobiliers</div>
+                    <p>Projet personnel. Modèle de régression linéaire multiple et Random Forest pour prédire les prix selon la localisation et la surface.</p>
+                    <div class="tags">
+                        <span class="tag">Scikit-Learn</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            <div class="project-card">
+                <img src="images/projet3.jpg" alt="Image Projet 3" class="project-img">
+                <div class="project-info">
+                    <div class="project-title">Analyse de sentiments sur Twitter</div>
+                    <p>Projet BUT 3. Utilisation de l'API Twitter pour récupérer des tweets, nettoyage NLP et modèle de classification (Positif/Négatif).</p>
+                    <div class="tags">
+                        <span class="tag">NLP</span>
+                        <span class="tag">API REST</span>
+                        <span class="tag">R</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LANGUES & INTERETS -->
+    <section id="divers">
+        <div class="split-section">
+            <div>
+                <h2>Langues</h2>
+                <div class="list-item">
+                    <span>Français</span>
+                    <span>Langue maternelle</span>
+                </div>
+                <div class="list-item">
+                    <span>Anglais</span>
+                    <span>B2 (Lu, écrit, parlé)</span>
+                </div>
+                <div class="list-item">
+                    <span>Espagnol</span>
+                    <span>A2</span>
+                </div>
+            </div>
+
+            <div>
+                <h2>Centres d'Intérêts</h2>
+                <div class="list-item">
+                    <span>赛博安全 (Cybersécurité)</span>
+                    <span>Veille technologique</span>
+                </div>
+                <div class="list-item">
+                    <span>Jeux de stratégie</span>
+                    <span>Logique et algorithmie</span>
+                </div>
+                <div class="list-item">
+                    <span>Sport</span>
+                    <span>Musculation / Running</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+    <footer>
+        <p>Conçu par [Ton Prénom] | Étudiant BUT SD</p>
+        <p>
+            <a href="https://github.com/tonpseudo">GitHub</a> | 
+            <a href="https://linkedin.com/in/tonpseudo">LinkedIn</a> | 
+            <a href="mailto:tonemail@email.com">Email</a>
+        </p>
+    </footer>
+
+    <!-- SCRIPT POUR EFFET MACHINE A ECRIRE -->
+    <script>
+        const text = "Data Science Student | Python Developer | AI Enthusiast";
+        const speed = 100; 
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+        
+        // Lancer l'animation au chargement
+        window.onload = typeWriter;
+    </script>
+
+</body>
+</html>
